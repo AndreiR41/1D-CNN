@@ -1,13 +1,11 @@
 function S= RMSD(P_orig,P_comp)
     % P_orig : espectro original 
     % P_comp : espectro após TF-SDA
-    % epsilon: parâmetro de ajuste
     % S      : métrica do artigo
     
     P_orig = P_orig(:);
     P_comp = P_comp(:);
 
-    % Verificar se interpolar o sinal comprido seria melhor !!!
     N = length(P_orig);
     
     diff_mean=0;

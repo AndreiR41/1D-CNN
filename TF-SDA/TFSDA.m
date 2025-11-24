@@ -1,4 +1,4 @@
-file = 'C:\Users\Trabalho\Downloads\CWRU-dataset-main\12k_Drive_End_Bearing_Fault_Data\IR\007\105_0.mat';
+file = 'C:\Users\Trabalho\Documents\CWRU-dataset-main\12k_Drive_End_Bearing_Fault_Data\IR\007\105_0.mat';
 fs=12000;
 sinal = converterSinal(file, 'DE_time',fs); % caminh,variavel,frequencia de amostragem
 
@@ -27,7 +27,8 @@ pxx_comp_rescale = rescale(pxx_comp);
 S= RMSD(pxx_rescale,pxx_comp_rescale)
 
 figure;
-plot(pxx_comp_rescale)
-figure;
 plot(pxx_rescale)
+
+figure;
+plot(pxx_comp_rescale)
 

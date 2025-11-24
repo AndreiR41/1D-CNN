@@ -2,20 +2,22 @@
 import os
 import numpy as np
 from scipy.io import loadmat
+from scipy.io import savemat
 from pyts.image import GramianAngularField
 from PIL import Image
 from tqdm import tqdm 
 import torch
 
-#pasta origem e destino
-base_dir = r"C:\Users\Trabalho\Documents\Dataset 12k drive bearing\Interpolado"
+# ------------------------------------------------------------CAMINHOS ORIGEM E DESTINO -------------------------------------------
+base_dir = r"C:\Users\Trabalho\Documents\Dataset 12k drive bearing\3 Sinais Interpolados"
 output_dir = r"C:\Users\Trabalho\Documents\Dataset 12k drive bearing\Dataset adaptado"
 os.makedirs(output_dir, exist_ok=True) #cria a pasta se ela não existir
 # inicializar
-gasf = GramianAngularField(method='summation', image_size=1024) # a partir dessa dimensao determina o receptive field !!
 tamanho_janela = 1024
+gasf = GramianAngularField(method='summation', image_size=tamanho_janela) # a partir dessa dimensao determina o receptive field !!
 
-# percorrer as subpastas
+
+# ----------------------------------------------------------------PERCORRER SUBPASTAS--------------------------------------------
 for root, dirs, files in os.walk(base_dir):
     for file in files:
         if not file.endswith(".mat"):
@@ -38,14 +40,12 @@ for root, dirs, files in os.walk(base_dir):
         save_dir = os.path.join(output_dir, first_folder)
         os.makedirs(save_dir, exist_ok=True)
 
-# ----------------------------------------------------------------CONTINUAR AQUI--------------------------------------
+# ----------------------------------------------------------------SALVAMENTO---------------------------------------------------
         #gerando a imagem para cada segmento
         for i, segmento in enumerate(tqdm(segmentos, desc=f"{file} ({first_folder})", unit="segmento", leave=False)):
             X = segmento.reshape(1, -1)
             X_gasf = gasf.fit_transform(X)[0] # conversão em uma imagem 2D
             
-            #salvando o arquivo , tenho que ver se é melhor salvar
-            # Convert to tensor once
             gasf_tensor = torch.from_numpy(X_gasf).float().unsqueeze(0)  # (1, 128, 128)
 
             nome_arquivo = f"{file.replace('.mat', '')}_seg{i:04d}.pt"
