@@ -11,7 +11,6 @@ window = hamming(window_size); % Janela de Hamming
 % escalando a potencia e frequencia entre 0-1
 pxx_rescale = rescale(pxx);
 f_rescale = rescale(f);
-%plot(f_rescale,pxx_rescale)
 %Mean Square Frequency
 msf = MSF(pxx_rescale,f_rescale)
 
