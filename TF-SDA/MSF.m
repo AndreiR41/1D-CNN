@@ -1,6 +1,4 @@
 function msf = MSF(P_orig,f_orig)
-    % MSF - Mean Square Frequency
-
     % Garantir que sejam vetores coluna 
     P_orig = P_orig(:);
     f_orig = f_orig(:);

@@ -1,7 +1,4 @@
-function S= RMSD(P_orig,P_comp)
-    % P_orig : espectro original 
-    % P_comp : espectro após TF-SDA
-    % S      : métrica do artigo
+function S= RMSD(P_orig,P_comp,epsilon)
     
     P_orig = P_orig(:);
     P_comp = P_comp(:);
@@ -10,7 +7,7 @@ function S= RMSD(P_orig,P_comp)
     
     diff_mean=0;
     buffer = 10000;
-    % Loop em blocos
+   
     for k = 1:buffer:N
         fim = min(k+buffer-1, N);
         diff_temp = P_comp(k:fim) - P_orig(k:fim);
@@ -18,6 +15,6 @@ function S= RMSD(P_orig,P_comp)
         
     end
 
-    S = sqrt(diff_mean/N);
+    S = epsilon*sqrt(diff_mean/N);
 end
 
