@@ -1,7 +1,7 @@
 
 % Caminhos das pastas raiz
-pastaEntrada = 'C:\Users\Trabalho\Documents\Dataset 12k drive bearing\Comprimido';
-pastaSaida   = 'C:\Users\Trabalho\Documents\Dataset 12k drive bearing\Interpolado';
+pastaEntrada = 'C:\Users\Trabalho\Documents\Dataset 12k drive bearing\ComprimidoHP';
+pastaSaida   = 'C:\Users\Trabalho\Documents\Dataset 12k drive bearing\InterpoladoHP';
 
 
 %recurso do matlab para encontrar só arquivos .mat recursivamente

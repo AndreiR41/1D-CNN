@@ -1,8 +1,8 @@
 tol = 0.2025; %considerando que o artigo usou a largura total e eu usei metade na implementação
 
 % Caminhos das pastas raiz
-pastaEntrada = 'C:\Users\Trabalho\Documents\Dataset 12k drive bearing\Original';
-pastaSaida   = 'C:\Users\Trabalho\Documents\Dataset 12k drive bearing\Comprimido';
+pastaEntrada = 'C:\Users\Trabalho\Documents\Dataset 12k drive bearing\SinaisHP';
+pastaSaida   = 'C:\Users\Trabalho\Documents\Dataset 12k drive bearing\ComprimidoHP';
 
 
 %recurso do matlab para encontrar só arquivos .mat recursivamente
@@ -21,7 +21,7 @@ for k = 1:numel(arquivos)
     end
 
     % Carrega sinal e processa
-    sinal = carregarSinal(caminhoCompleto, 'DE_time');
+    sinal = converterSinal(caminhoCompleto, 'DE_time',12000);
     sinal_comp = SDA(sinal, tol); % aqui SDA assume amostragem 12k e transforma em pares de x,y para a saída
 
     % Salva arquivo com '_comp'
